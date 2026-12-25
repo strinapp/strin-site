@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free setup: Strin</title>
+<link rel="canonical" href="https://strin.app/setup">
+<meta name="description" content="Rent rooms in your house? Send us your listing and we will set up your Strin for you: rooms, calendars, cleaner and direct booking page. Free for the first 25 hosts.">
+<link rel="icon" href="icon.png">
+<style>
+  body { font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#1c2733; background:#f7f5f0; line-height:1.6; }
+  main { max-width:760px; margin:0 auto; padding:40px 24px 8px; }
+  h1 { font-size:30px; color:#1d3557; }
+  h2 { font-size:20px; color:#1d3557; margin:26px 0 8px; }
+  p, li { font-size:16px; }
+  ul { padding-left:22px; }
+  a { color:#1d3557; }
+  form { background:#fff; border:1px solid #e4e0d6; border-radius:14px; padding:20px; margin-top:12px; }
+  label { display:block; font-size:15px; font-weight:600; color:#1d3557; margin:14px 0 4px; }
+  label:first-child { margin-top:0; }
+  input, textarea { width:100%; box-sizing:border-box; font:inherit; font-size:16px; color:#1c2733; background:#fff; border:1px solid #c9d2dd; border-radius:8px; padding:10px 12px; }
+  textarea { min-height:90px; }
+  button { margin-top:18px; background:#e8a33d; color:#1c2733; font-size:16px; font-weight:600; border:0; border-radius:999px; padding:12px 28px; cursor:pointer; }
+  .hint { font-size:14px; color:#5a6a7a; margin-top:6px; }
+  footer { max-width:760px; margin:0 auto; padding:28px 24px 44px; text-align:center; font-size:14px; color:#6b7889; }
+  footer a { color:#24466e; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">&larr; Strin home</a></p>
+  <h1>We set up your Strin for you</h1>
+  <p>You rent rooms in your house, and your guests find you on Airbnb or Booking.com. Strin is where those guests book their next stay directly with you, and where your arrivals, departures and cleans run from one dashboard. If you do not have time to set up another tool, we will do it for you, free for the first 25 hosts.</p>
+
+  <h2>What we set up</h2>
+  <ul>
+    <li>Your house and its rooms, from your listing.</li>
+    <li>Your Airbnb and Booking.com calendars connected, so a night is never sold twice.</li>
+    <li>Your cleaner invited, with their own page for the day's cleans.</li>
+    <li>Your direct booking page, ready to send to guests who have stayed before.</li>
+  </ul>
+
+  <h2>What we need from you</h2>
+  <p>Fill in this form and press the button. It opens your email app with everything addressed to us at support@strin.app, ready to send.</p>
+  <form id="setup-form">
+    <label for="f-name">Your name</label>
+    <input id="f-name" name="name" type="text" autocomplete="name" required>
+    <label for="f-email">Your email</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" required>
+    <label for="f-listing">A link to your listing</label>
+    <input id="f-listing" name="listing" type="url" placeholder="https://www.airbnb.com/rooms/..." required>
+    <p class="hint">Your Airbnb listing, or Booking.com or wherever your rooms are listed now.</p>
+    <label for="f-rooms">How many rooms do you rent?</label>
+    <input id="f-rooms" name="rooms" type="text" inputmode="numeric" required>
+    <label for="f-notes">Anything else you want us to know? (optional)</label>
+    <textarea id="f-notes" name="notes"></textarea>
+    <button type="submit">Send my setup request</button>
+  </form>
+  <p class="hint">If the button does not open your email app, write to <a href="mailto:support@strin.app">support@strin.app</a> with the same details and we will take it from there.</p>
+
+  <h2>What happens next</h2>
+  <p>We reply from support@strin.app, usually within two working days, with your Strin ready or a question or two on the way. You keep your Airbnb listing and the bookings on it; Strin runs beside it, and the first month is free.</p>
+  <p>We use what you send only to set up your Strin. See the <a href="privacy.html">Privacy Policy</a>.</p>
+</main>
+<footer>
+  <p>© 2026 Rock Lilly Pad LLC · <a href="privacy.html">Privacy Policy</a> · <a href="/terms">Terms &amp; Conditions</a></p>
+</footer>
+<script>
+  document.getElementById('setup-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var value = function (id) { return document.getElementById(id).value.trim(); };
+    var subject = 'Strin setup request from ' + value('f-name');
+    var body = [
+      'Name: ' + value('f-name'),
+      'Email: ' + value('f-email'),
+      'Listing: ' + value('f-listing'),
+      'Rooms: ' + value('f-rooms'),
+      'Anything else: ' + (value('f-notes') || '(nothing added)')
+    ].join('\n');
+    window.location.href = 'mailto:support@strin.app'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
